@@ -39,6 +39,10 @@ const TESTIMONIALS = [
     quote: "Martina ha una sensibilità autentica e un'energia limpida, quasi contagiosa. Fin dai primi minuti mi sono sentito accolto e ascoltato, in modo naturale, senza nessuna forzatura. Con il suo tocco ha saputo individuare le mie tensioni e mi ha aiutato a sciogliere blocchi che nemmeno sapevo di portarmi dietro. Il tutto, sempre con il sorriso.",
     name: "Giulio S.",
   },
+  {
+    quote: "Martina riesce ad accarezzarti e cullarti il corpo con grazia e delicatezza uniche risvegliando la natura più profonda ed ancestrale dell’anima che lo abita. Un’ esperienza unica e speciale che non vedo l’ora di ripetere e che consiglio a chiunque.",
+    name: "Daniela M.",
+  },
 ];
 
 const TESTIMONIALS_COPY = {
