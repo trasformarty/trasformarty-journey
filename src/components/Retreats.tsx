@@ -29,11 +29,11 @@ export const Retreats = () => {
   const copy = RETREATS_COPY[language];
 
   return (
-    <section id="retreats" className="section bg-forest-deep text-ivory relative overflow-hidden" aria-label={copy.title}>
+    <section id="retreats" className="py-10 md:py-14 bg-forest-deep text-ivory relative overflow-hidden" aria-label={copy.title}>
       <div className="container-soft relative">
-        <Reveal className="text-center mb-8 md:mb-10">
+        <Reveal className="text-center mb-5 md:mb-6">
           <h2 className="font-serif text-4xl md:text-6xl leading-tight">{copy.title}</h2>
-          <p className="font-serif italic text-lg md:text-xl text-ivory/75 mt-2">{copy.subtitle}</p>
+          <p className="font-serif italic text-xl md:text-3xl text-ivory/85 mt-1">{copy.subtitle}</p>
         </Reveal>
         <div className="grid gap-5 md:grid-cols-2 md:gap-6 items-stretch">
           {copy.cards.map((card, index) => (
