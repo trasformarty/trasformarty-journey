@@ -4,36 +4,22 @@ import { Reveal } from "./Reveal";
 
 const RETREATS_COPY = {
   en: {
-    aria: "TU retreat",
-    eyebrow: "Retreat — Italy",
-    badge: "May 2027",
-    title: "TU",
-    subtitle: "Where the Body Remembers.",
-    paragraphs: [
-      "TU was born from the desire to create a space where people can truly meet.",
-      "A place to slow down, breathe, and rediscover something to carry back into everyday life.",
-      "I believe that, sometimes, people forget they are \"beautiful.\" I hope TU can become a place where we remember.",
-      "A journey through the body, nature, movement, touch, and authentic connection.",
-      "An experience to live. And to carry home.",
+    title: "Retreats",
+    subtitle: "Different ways to come back to yourself.",
+    cta: "Discover more",
+    cards: [
+      { title: "TU", subtitle: "Where the Body Remembers.", format: "Five-day retreat experience", location: "Italy · May 2027", description: "An immersive journey through the body, nature, movement, touch and relationship. A space to return to your sensitivity, recognise your resources and rediscover something to carry into everyday life.", href: "/retreats" },
+      { title: "One to One", subtitle: "A journey of your own.", format: "Personalised retreat experience", location: "Ibiza · Or wherever you are", description: "Several days of individual accompaniment, shaped together. Through the body, movement, touch and listening, we will explore your patterns, discover new possibilities for transformation and recognise the resources you already have but may not always see. Time dedicated to you and the moment of life you are navigating.", href: "#contact" },
     ],
-    cta: "Discover More",
-    href: "/retreats",
   },
   it: {
-    aria: "Retreat TU",
-    eyebrow: "Retreat — Italia",
-    badge: "Maggio 2027",
-    title: "TU",
-    subtitle: "Dove il corpo ricorda.",
-    paragraphs: [
-      "TU nasce dal desiderio di creare uno spazio in cui le persone possano incontrarsi davvero.",
-      "Un luogo in cui rallentare, respirare e riscoprire qualcosa da portare con sé nella vita di tutti i giorni.",
-      "Credo che, a volte, le persone dimentichino di essere \"belle.\" Spero che TU possa diventare un luogo in cui ricordarlo.",
-      "Un viaggio attraverso il corpo, la natura, il movimento, il tocco e una connessione autentica.",
-      "Un'esperienza da vivere. E da portare a casa.",
-    ],
+    title: "Retreats",
+    subtitle: "Modi diversi per ritornare a te.",
     cta: "Scopri di più",
-    href: "/it/retreats",
+    cards: [
+      { title: "TU", subtitle: "Dove il corpo ricorda.", format: "Five-day retreat experience", location: "Italia · Maggio 2027", description: "Un’esperienza immersiva attraverso il corpo, la natura, il movimento, il tocco e la relazione. Uno spazio per ritornare alla propria sensibilità, riconoscere le proprie risorse e riscoprire qualcosa da portare nella vita di tutti i giorni.", href: "/it/retreats" },
+      { title: "One to One", subtitle: "Un viaggio tutto tuo.", format: "Personalised retreat experience", location: "Ibiza · Oppure nel luogo in cui ti trovi", description: "Un’esperienza individuale di più giorni, da costruire insieme, lavorando a stretto contatto. Attraverso il corpo, il movimento, il tocco e l’ascolto, andremo a osservare le tue dinamiche, esplorare nuove possibilità di trasformazione e riconoscere quelle risorse che hai già a disposizione, ma che non sempre riesci a vedere. Un tempo dedicato a te e al momento della vita che stai attraversando.", href: "#contact" },
+    ],
   },
 };
 
@@ -43,37 +29,29 @@ export const Retreats = () => {
   const copy = RETREATS_COPY[language];
 
   return (
-    <section id="retreats" className="section bg-forest-deep text-ivory relative overflow-hidden" aria-label={copy.aria}>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,hsl(var(--sage)/0.2),transparent_55%),radial-gradient(ellipse_at_15%_85%,hsl(var(--gold)/0.12),transparent_55%)]"
-      />
+    <section id="retreats" className="section bg-forest-deep text-ivory relative overflow-hidden" aria-label={copy.title}>
       <div className="container-soft relative">
-        <Reveal className="max-w-3xl">
-          <div className="flex items-center gap-3 mb-6">
-            <p className="eyebrow text-ivory/60">{copy.eyebrow}</p>
-            <span className="text-[10px] uppercase tracking-[0.3em] px-3 py-1 rounded-full border border-gold-soft/50 text-gold-soft">
-              {copy.badge}
-            </span>
-          </div>
-          <h2 className="font-serif text-4xl md:text-6xl text-ivory leading-[1.05] mb-3 text-balance">
-            {copy.title}
-          </h2>
-          <p className="font-serif italic text-2xl md:text-3xl text-gold-soft mb-8">
-            {copy.subtitle}
-          </p>
-          <div className="space-y-4 text-base md:text-lg text-ivory/80 leading-relaxed text-pretty">
-            {copy.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <a
-            href={copy.href}
-            className="mt-10 inline-flex items-center rounded-full bg-ivory text-forest-deep px-7 py-3.5 text-sm hover:bg-gold-soft transition-colors duration-500"
-          >
-            {copy.cta}
-          </a>
+        <Reveal className="text-center mb-8 md:mb-10">
+          <h2 className="font-serif text-4xl md:text-6xl leading-tight">{copy.title}</h2>
+          <p className="font-serif italic text-lg md:text-xl text-ivory/75 mt-2">{copy.subtitle}</p>
         </Reveal>
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6 items-stretch">
+          {copy.cards.map((card, index) => (
+            <Reveal key={card.title} className="h-full">
+              <article className={`h-full flex flex-col overflow-hidden rounded-lg text-forest-deep ${index === 0 ? "bg-[#eee8dd]" : "bg-[#dce5dc]"}`}>
+                <div aria-hidden="true" className={`aspect-[4/3] w-full ${index === 0 ? "bg-[#d8d0c2]" : "bg-[#b9cbc0]"}`} />
+                <div className="flex flex-col flex-1 p-6 md:p-8">
+                  <p className="eyebrow text-forest/65 mb-3">{card.location}</p>
+                  <h3 className="font-serif text-4xl md:text-5xl leading-tight">{card.title}</h3>
+                  <p className="font-serif italic text-xl md:text-2xl text-forest/80 mt-1">{card.subtitle}</p>
+                  <p className="text-sm font-medium mt-4">{card.format}</p>
+                  <p className="text-base leading-relaxed text-forest/85 mt-3 mb-6">{card.description}</p>
+                  <a href={card.href} className="mt-auto self-start inline-flex items-center rounded-full border border-forest/50 px-6 py-3 text-sm hover:bg-forest-deep hover:text-ivory transition-colors duration-500">{copy.cta}</a>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
