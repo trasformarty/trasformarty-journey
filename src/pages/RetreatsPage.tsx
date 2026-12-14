@@ -14,8 +14,14 @@ const COPY = {
     subtitle: "Where the Body Remembers.",
     intro: ["Some experiences are not born in a single day.", "They live quietly within us until the moment they ask to be shared.", "TU is one of them."],
     first: [
-      "For years, I have carried the desire to create a space where people could truly be welcomed. A space to meet, where time slows down, where the body finds its voice again, where nature feels like home, and where each person can feel free to be exactly as they are.",
-      "Imagine allowing the water to hold you. To hold someone else. Or to let yourself be held. I don't imagine TU as a place to step away from life, but as a space to rediscover something you can carry back with you, every single day. Because the most important journey is not the one we will live together. It is the one that continues once you return home."
+      "TU is a space that brings together the tools, resources and experiences through which I accompany people in my work. A place to explore, to feel and to get to know ourselves more deeply.",
+      "This is also where the name TU comes from.",
+      "I believe that each of us is a space to listen to, to discover more deeply and to care for.",
+      "That space is you.",
+      "It is within ourselves that we can reconnect with our power, recognise our resources and rediscover the balance between our power to create and the responsibility for who we are and what we bring into the world.",
+      "Because it is by starting with ourselves that we can encounter the magic of transformation beyond ourselves, too.",
+      "TU is the space where we will meet.",
+      "And you are the first space to care for.",
     ],
     second: [
       "Throughout these days, we will be accompanied by movement, touch, nature, water, earth, fire, silence and relationship.",
@@ -62,8 +68,14 @@ const COPY = {
     subtitle: "Dove il corpo ricorda.",
     intro: ["Ci sono esperienze che non nascono in un giorno.", "Vivono dentro di noi per molto tempo, finché arriva il momento in cui chiedono di essere condivise.", "TU è una di queste."],
     first: [
-      "Per anni ho sentito il desiderio di creare uno spazio dove poter accogliere le persone. Uno spazio in cui incontrarsi davvero, dove il tempo rallenta, il corpo torna ad avere voce, la natura diventa casa e ogni persona possa sentirsi libera di essere esattamente com'è.",
-      "Immagina di lasciarti cullare nell'acqua. Dall'acqua. Di sostenere qualcuno. O di lasciare che qualcuno sostenga te. Non immagino TU come un luogo in cui allontanarsi dalla propria vita, ma come uno spazio in cui riscoprire qualcosa da portare con sé, ogni giorno. Perché il viaggio più importante non è quello che vivremo insieme. È quello che continuerà quando ognuno tornerà a casa."
+      "TU è uno spazio che riunisce gli strumenti, le risorse e le esperienze attraverso cui accompagno le persone nel mio lavoro. Un luogo dove esplorare, sentire e conoscersi più profondamente.",
+      "Da qui nasce anche il nome TU.",
+      "Credo che ognuno di noi sia quello spazio da ascoltare, da conoscere sempre di più e di cui prendersi cura.",
+      "Quello spazio sei tu.",
+      "È dentro di noi che possiamo incontrare il nostro potere, riconoscere le nostre risorse e ritrovare l'equilibrio tra il potere che abbiamo di creare e la responsabilità di ciò che siamo e portiamo nel mondo.",
+      "Perché è partendo da noi che possiamo incontrare la magia della trasformazione anche fuori di noi.",
+      "TU è lo spazio in cui ci incontreremo.",
+      "E tu sei il primo spazio di cui prenderti cura.",
     ],
     second: [
       "Durante questi giorni ci accompagneranno il movimento, il tocco, la natura, l'acqua, la terra, il fuoco, il silenzio e la relazione.",
@@ -158,7 +170,7 @@ const RetreatsPage = () => {
         <div className="order-1 md:order-2 relative min-h-[280px] md:min-h-[560px] bg-[#8aa49d] overflow-hidden border-b md:border-b-0 md:border-l border-forest/10"><div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(43,58,49,0.14)),radial-gradient(circle_at_65%_28%,rgba(255,255,255,0.28),transparent_34%)]" /><div className="absolute inset-0 flex items-center justify-center"><span className="eyebrow text-ivory/65">{copy.image}</span></div></div>
       </Reveal></div></section>
 
-      <section className="py-12 md:py-16"><div className="container-soft grid gap-0 md:grid-cols-2 border border-forest/10 bg-[#f4f0e8]"><Reveal><MediaSpace label={copy.image} /></Reveal><Reveal className="p-8 md:p-12 flex items-center"><div className="space-y-6 text-base md:text-[17px] leading-[1.75] text-forest/80 max-w-xl text-pretty"><p>{copy.first[0]}</p><p className="font-serif italic text-lg md:text-xl leading-relaxed text-forest-deep text-balance">{copy.first[1]}</p></div></Reveal></div></section>
+      <section className="py-12 md:py-16"><div className="container-soft grid gap-0 md:grid-cols-2 border border-forest/10 bg-[#f4f0e8]"><Reveal><MediaSpace label={copy.image} /></Reveal><Reveal className="p-8 md:p-12 flex items-center"><div className="space-y-6 text-base md:text-[17px] leading-[1.75] text-forest/80 max-w-xl text-pretty">{copy.first.map((p, i) => <p key={p} className={i >= copy.first.length - 2 ? "font-serif font-semibold text-lg md:text-xl leading-relaxed text-forest-deep text-balance" : ""}>{p}</p>)}</div></Reveal></div></section>
 
       <section className="pb-12 md:pb-16"><div className="container-soft grid gap-0 md:grid-cols-[0.72fr_1.28fr] border border-forest/10"><Reveal className="bg-[#b9cfcb] p-8 md:p-12 flex items-center min-h-[360px]"><div className="space-y-5 text-base md:text-lg leading-relaxed text-forest-deep/82 text-pretty"><p className="font-serif text-2xl md:text-3xl text-balance">{copy.second[0]}</p><p className="font-serif italic text-xl md:text-2xl text-balance">{copy.second[1]}</p></div></Reveal><Reveal><MediaSpace label={copy.video} video dark /></Reveal></div></section>
 
